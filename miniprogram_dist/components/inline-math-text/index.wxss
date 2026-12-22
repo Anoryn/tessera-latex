@@ -1,0 +1,28 @@
+:host {
+  display: block;
+  color: inherit;
+  font-size: inherit;
+}
+
+.rich-inline {
+  display: block;
+  line-height: 1.75;
+}
+
+.rich-text {
+  display: inline;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* 行内公式块：禁止内部换行/压缩，超宽时自己横向滚动。
+   否则段落比公式窄时，flex 会把里面的 \text{} 中文压成逐字竖排 */
+.rich-math {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  margin: 0 4rpx;
+  font-size: 1em;
+}

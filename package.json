@@ -1,0 +1,56 @@
+{
+  "name": "tessera-latex",
+  "version": "1.0.0",
+  "description": "微信小程序原生 LaTeX 渲染组件：纯 WXML/WXSS 排版公式，不依赖 WebView、DOM、KaTeX/MathJax、图片或网络",
+  "keywords": [
+    "wechat",
+    "weapp",
+    "miniprogram",
+    "mini-program",
+    "latex",
+    "math",
+    "mathjax",
+    "katex",
+    "formula",
+    "tessera",
+    "微信小程序",
+    "公式渲染",
+    "小程序组件"
+  ],
+  "license": "MIT",
+  "author": "Anoryn",
+  "homepage": "https://github.com/Anoryn/tessera-latex#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Anoryn/tessera-latex.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Anoryn/tessera-latex/issues"
+  },
+  "main": "miniprogram_dist/index.js",
+  "types": "miniprogram_dist/index.d.ts",
+  "miniprogram": "miniprogram_dist",
+  "files": [
+    "miniprogram_dist",
+    "src",
+    "docs",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "node scripts/build.mjs",
+    "test": "node --test test/parser.test.mjs test/layout.test.mjs test/inline.test.mjs test/corpus.test.mjs test/components.test.mjs test/package.test.mjs",
+    "prebench": "node scripts/build.mjs",
+    "bench": "node scripts/benchmark.mjs",
+    "corpus": "node scripts/extract-corpus.mjs",
+    "prepack": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

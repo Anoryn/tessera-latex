@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "formula-node": "./index"
+  }
+}

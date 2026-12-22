@@ -1,0 +1,2 @@
+<!-- 块级公式：每行一个 row 节点，行内不换行，超宽横向滚动 -->
+<view class="formula-view" style="{{rootStyle}}"><view wx:for="{{lines}}" wx:for-item="line" wx:key="id" class="formula-line"><formula-node node="{{line}}" /></view></view>

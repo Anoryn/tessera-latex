@@ -1,0 +1,169 @@
+/* 递归节点：自身是 inline-flex，作为父级 flex 的 item 不收缩；超宽由 formula-line 横向滚动兜底 */
+:host {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  vertical-align: middle;
+  color: inherit;
+  font-size: inherit;
+}
+
+.f-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.f-text {
+  font-style: normal;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.f-text.f-italic {
+  font-style: italic;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.f-text.f-roman {
+  font-style: normal;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* 数字段：无衬线正体。斜体衬线里 O/0 难分辨，数字单列后 0 是明显的窄椭圆 */
+.f-num {
+  font-style: normal;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+}
+
+.f-space {
+  height: 1em;
+  flex-shrink: 0;
+}
+
+.f-frac,
+.f-bigop,
+.f-bigop-right,
+.f-script,
+.f-root,
+.f-matrix,
+.f-accent {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 0 3px;
+}
+
+/* 上下标、根号、重音是紧贴主体的修饰，过大的左右 margin 会把表达式拆散 */
+.f-script,
+.f-root,
+.f-accent {
+  margin: 0 2px;
+}
+
+.f-frac {
+  flex-direction: column;
+}
+
+.f-frac-num {
+  padding: 0 6px 4px;
+  border-bottom: 1px solid currentColor;
+  font-size: 1em;
+  text-align: center;
+  min-width: 1.1em;
+}
+
+.f-frac-den {
+  padding: 4px 6px 0;
+  font-size: 1em;
+  text-align: center;
+  min-width: 1.1em;
+}
+
+.f-scripts {
+  display: flex;
+  flex-direction: column;
+  margin-left: 3px;
+  margin-top: -2px;
+}
+
+/* 上下标在手机上过小时容易糊成一团，0.72em 是清晰与紧凑的折中 */
+.f-script-item {
+  font-size: 0.72em;
+  line-height: 1.25;
+}
+
+.f-root-index {
+  font-size: 0.68em;
+  align-self: flex-start;
+  margin-right: -2px;
+}
+
+.f-root-sign {
+  font-size: 1.35em;
+  line-height: 1.05;
+}
+
+.f-root-body {
+  border-top: 1px solid currentColor;
+  padding: 1px 2px 0;
+  margin-top: 2px;
+}
+
+.f-bigop {
+  flex-direction: column;
+  /* 长下标（如 lim_{(x,y)→(x0,y0)}）居中会让运算符悬在半空，左对齐更易读 */
+  align-items: flex-start;
+}
+
+.f-bigop-sign {
+  line-height: 1.2;
+}
+
+.f-bigop-large {
+  font-size: 1.55em;
+  line-height: 1;
+}
+
+.f-limits {
+  display: flex;
+  flex-direction: column;
+  margin-left: 3px;
+}
+
+.f-limit-item {
+  font-size: 0.72em;
+  line-height: 1.2;
+}
+
+.f-delim {
+  font-size: 1.55em;
+  font-weight: 300;
+}
+
+.f-matrix-body {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 0;
+}
+
+.f-matrix-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.f-matrix-cell {
+  padding: 0 8px;
+}
+
+.f-overline-body {
+  border-top: 1px solid currentColor;
+  padding: 1px 2px 0;
+}
+
+.f-accent-mark {
+  font-size: 0.7em;
+  margin-right: -2px;
+}

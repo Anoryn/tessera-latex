@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "formula-view": "tessera-latex/components/formula-view/index",
+    "inline-math-text": "tessera-latex/components/inline-math-text/index"
+  }
+}

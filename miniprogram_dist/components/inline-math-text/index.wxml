@@ -1,0 +1,2 @@
+<!-- 混排文本：文本片段与行内公式块紧贴，块级容器内不保留标签间空白 -->
+<view class="rich-inline" style="{{rootStyle}}"><block wx:for="{{parts}}" wx:for-item="part" wx:key="id"><view wx:if="{{part.type === 'math'}}" class="rich-math"><formula-node node="{{part.node}}" /></view><text wx:else class="rich-text">{{part.text}}</text></block></view>

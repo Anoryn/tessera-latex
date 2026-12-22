@@ -1,0 +1,9 @@
+{
+  "desc": "Tessera LaTeX 示例小程序",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

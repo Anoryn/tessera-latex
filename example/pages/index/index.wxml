@@ -1,0 +1,115 @@
+<view class="page {{dark ? 'theme-dark' : 'theme-light'}}">
+  <view class="hero">
+    <view class="hero-badge">TESSERA · WECHAT MINIPROGRAM</view>
+    <text class="hero-title">原生 LaTeX</text>
+    <text class="hero-title hero-title-accent">渲染组件</text>
+    <text class="hero-desc">不依赖 WebView、KaTeX / MathJax、图片服务或网络。纯 WXML + WXSS，在小程序里离线排版数学公式。</text>
+    <view class="hero-stats">
+      <view class="stat">
+        <text class="stat-num">387</text>
+        <text class="stat-label">条真实内容验证</text>
+      </view>
+      <view class="stat">
+        <text class="stat-num">0</text>
+        <text class="stat-label">运行时依赖</text>
+      </view>
+      <view class="stat stat-last">
+        <text class="stat-num">3</text>
+        <text class="stat-label">个原生组件</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card toolbar">
+    <view class="toolbar-row">
+      <text class="toolbar-label">字号</text>
+      <view class="chips">
+        <view
+          wx:for="{{sizes}}"
+          wx:key="*this"
+          class="chip {{fontSize === item ? 'chip-active' : ''}}"
+          data-size="{{item}}"
+          bindtap="onPickSize"
+        >{{item}}px</view>
+      </view>
+    </view>
+    <view class="toolbar-row">
+      <text class="toolbar-label">折行宽度</text>
+      <view class="chips">
+        <view class="chip {{wrapWidth === 14 ? 'chip-active' : ''}}" data-wrap="14" bindtap="onPickWrap">14em 自动</view>
+        <view class="chip {{wrapWidth === 0 ? 'chip-active' : ''}}" data-wrap="0" bindtap="onPickWrap">关闭折行</view>
+      </view>
+    </view>
+    <view class="toolbar-row toolbar-row-last">
+      <text class="toolbar-label">主题</text>
+      <view class="chips">
+        <view class="chip {{dark ? '' : 'chip-active'}}" bindtap="onLight">浅色</view>
+        <view class="chip {{dark ? 'chip-active' : ''}}" bindtap="onDark">深色</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <text class="section-index">01</text>
+    <view class="section-text">
+      <text class="section-title">块级公式</text>
+      <text class="section-sub">formula-view · \quad 分行与超宽自动折行</text>
+    </view>
+  </view>
+
+  <view wx:for="{{blocks}}" wx:key="id" class="card formula-card">
+    <view class="card-head">
+      <text class="card-title">{{item.title}}</text>
+      <text class="card-tag">{{item.tag}}</text>
+    </view>
+    <view class="formula-box">
+      <formula-view latex="{{item.latex}}" font-size="{{fontSize}}" wrap-width="{{wrapWidth}}" />
+    </view>
+    <text class="card-note">{{item.note}}</text>
+  </view>
+
+  <view class="section-head">
+    <text class="section-index">02</text>
+    <view class="section-text">
+      <text class="section-title">行内混排</text>
+      <text class="section-sub">inline-math-text · $...$ 与中文同排</text>
+    </view>
+  </view>
+
+  <view class="card inline-card">
+    <view
+      wx:for="{{inlines}}"
+      wx:for-index="idx"
+      wx:key="id"
+      class="inline-item {{idx === inlines.length - 1 ? 'inline-item-last' : ''}}"
+    >
+      <text class="inline-dot">·</text>
+      <view class="inline-body">
+        <inline-math-text text="{{item.text}}" />
+      </view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <text class="section-index">03</text>
+    <view class="section-text">
+      <text class="section-title">三步接入</text>
+      <text class="section-sub">npm 安装 → 构建 npm → 注册组件</text>
+    </view>
+  </view>
+
+  <view class="card code-card">
+    <text class="code-comment code-comment-first"># 1. 安装并在微信开发者工具执行「工具 → 构建 npm」</text>
+    <text class="code-line">npm i tessera-latex</text>
+    <text class="code-comment"># 2. 页面 json 注册组件</text>
+    <text class="code-line">"usingComponents": {</text>
+    <text class="code-line">  "formula-view": "tessera-latex/components/formula-view/index"</text>
+    <text class="code-line">}</text>
+    <text class="code-comment"># 3. WXML 直接使用</text>
+    <text class="code-line">{{codeSnippet}}</text>
+  </view>
+
+  <view class="footer">
+    <text class="footer-text">MIT License · github.com/Anoryn/tessera-latex</text>
+  </view>
+</view>
