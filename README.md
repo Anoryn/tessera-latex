@@ -288,7 +288,7 @@ tessera/
 │   └── index.ts                包入口
 ├── miniprogram_dist/           构建产物（package.json 的 miniprogram 字段）
 ├── example/                    原生小程序示例（导入微信开发者工具即可预览）
-│   ├── pages/index/            9 个块级公式样例 + 6 段行内混排 + 字号 / 折行 / 主题切换
+│   ├── pages/index/            10 个块级公式样例 + 6 段行内混排 + 字号 / 折行 / 主题切换
 │   └── miniprogram_npm/tessera-latex/   构建脚本同步的「构建 npm」产物
 ├── scripts/
 │   ├── build.mjs               tsc + 复制组件 + 同步示例依赖

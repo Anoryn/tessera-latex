@@ -32,7 +32,7 @@ Page({
         title: '二重积分化为累次积分',
         tag: '重积分 · 嵌套上下限',
         latex: '\\iint_D f(x,y)\\,\\mathrm{d}\\sigma = \\int_a^b \\mathrm{d}x \\int_{\\varphi_1(x)}^{\\varphi_2(x)} f(x,y)\\,\\mathrm{d}y',
-        note: '\\iint 与 \\int 共用「右侧上下限」布局，括号内的表达式不会被折行拆开。'
+        note: '\\iint 与 \\int 共用「右侧上下限」布局；开启 14em 折行时第二个积分号前自动换成两行，切到「关闭折行」会合并回一行。'
       },
       {
         id: 'determinant',
@@ -60,7 +60,14 @@ Page({
         title: '高阶导数公式',
         tag: '长公式 · 自动折行',
         latex: '(\\sin x)^{(n)} = \\sin\\left(x + \\frac{n\\pi}{2}\\right), \\quad (\\cos x)^{(n)} = \\cos\\left(x + \\frac{n\\pi}{2}\\right), \\quad (\\ln(1+x))^{(n)} = \\frac{(-1)^{n-1}(n-1)!}{(1+x)^n}',
-        note: '先在 \\quad 处分行；单行仍超过 14em 时，只在括号外的标点处自动折行。切换上方「折行宽度」可以对比效果。'
+        note: '三段公式由 \\quad 分成三行；每行保持完整，不会从等号或加号中间拆开。'
+      },
+      {
+        id: 'search-wrap',
+        title: '查找算法一览（中文自动折行）',
+        tag: '中文标点断行',
+        latex: '\\text{顺序查找、折半查找、分块查找、二叉排序树、平衡二叉树、散列表查找}',
+        note: '一整段中文没有运算符，只在顿号处断成 3 行；切到「关闭折行」会合并为一行，由横向滚动兜底。'
       },
       {
         id: 'accents',
