@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 /**
- * 从 Compendium 的知识数据中抽取真实 LaTeX 语料，生成回归夹具 test/fixtures/corpus.json。
+ * 从 Compendium（https://github.com/Anoryn/compendium）的知识数据中抽取真实 LaTeX 语料，
+ * 生成回归夹具 test/fixtures/corpus.json。
  *
  * 用法：
- *   node scripts/extract-corpus.mjs [--data <知识 JSON 目录>] [--out <输出文件>]
+ *   node scripts/extract-corpus.mjs --data <知识 JSON 目录> [--out <输出文件>]
+ *   或设置环境变量 COMPENDIUM_DATA_DIR=<知识 JSON 目录>
  *
- * 默认读取 ../compendium/src/pkg-content/data/knowledge（与本仓库同级的 Compendium 工作区）。
- * 夹具提交进仓库后，测试不再依赖 Compendium 是否存在。
+ * <知识 JSON 目录> 即 Compendium 的 src/pkg-content/data/knowledge。
+ * 夹具已提交进仓库，日常开发与测试不需要重新抽取，也不依赖 Compendium 源码。
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -15,18 +17,24 @@ import { fileURLToPath } from 'node:url'
 const here = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(here, '..')
 
-function readArg(name, fallback) {
+function readArg(name) {
   const index = process.argv.indexOf(name)
   if (index !== -1 && process.argv[index + 1]) return path.resolve(process.argv[index + 1])
-  return fallback
+  return null
 }
 
-const dataDir = readArg('--data', path.resolve(repoRoot, '../compendium/src/pkg-content/data/knowledge'))
-const outFile = readArg('--out', path.join(repoRoot, 'test/fixtures/corpus.json'))
+const dataDir = readArg('--data') || (process.env.COMPENDIUM_DATA_DIR ? path.resolve(process.env.COMPENDIUM_DATA_DIR) : null)
+const outFile = readArg('--out') || path.join(repoRoot, 'test/fixtures/corpus.json')
+
+if (!dataDir) {
+  console.error('缺少知识数据目录。用法：node scripts/extract-corpus.mjs --data <Compendium 的 src/pkg-content/data/knowledge>')
+  console.error('或设置环境变量 COMPENDIUM_DATA_DIR。日常测试直接使用已提交的 test/fixtures/corpus.json，无需执行本脚本。')
+  process.exit(1)
+}
 
 if (!fs.existsSync(dataDir)) {
   console.error(`找不到知识数据目录：${dataDir}`)
-  console.error('请通过 --data <目录> 指定 Compendium 的 src/pkg-content/data/knowledge')
+  console.error('请通过 --data <目录> 或 COMPENDIUM_DATA_DIR 指定 Compendium 的 src/pkg-content/data/knowledge')
   process.exit(1)
 }
 

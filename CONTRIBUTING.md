@@ -25,7 +25,7 @@ npm run bench       # 真实语料上的解析 / 排版基准
 | `src/shared/css.ts` | 字号字符串归一化等共享小工具 |
 | `miniprogram_dist/` | 构建产物（提交进仓库，供 GitHub 直接引用与示例预览）；不要手改 |
 | `example/` | 原生小程序示例；`example/miniprogram_npm/tessera-latex/` 由构建脚本同步，不要手改 |
-| `test/fixtures/corpus.json` | 来自 Compendium 的 387 条真实语料夹具；由 `npm run corpus` 生成 |
+| `test/fixtures/corpus.json` | 来自 Compendium 的 387 条真实语料夹具；维护者可用 `npm run corpus -- --data <Compendium 的 src/pkg-content/data/knowledge>` 重新生成 |
 | `scripts/` | 构建、语料抽取、基准测试脚本 |
 
 ## 修改原则

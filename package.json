@@ -1,24 +1,28 @@
 {
   "name": "tessera-latex",
   "version": "1.0.0",
-  "description": "微信小程序原生 LaTeX 渲染组件：纯 WXML/WXSS 排版公式，不依赖 WebView、DOM、KaTeX/MathJax、图片或网络",
+  "description": "微信小程序原生 LaTeX 渲染组件：纯 WXML/WXSS 排版数学公式，不依赖 WebView、DOM、字体文件或网络",
   "keywords": [
     "wechat",
     "weapp",
     "miniprogram",
     "mini-program",
+    "wechat-miniprogram",
     "latex",
+    "latex-renderer",
     "math",
-    "mathjax",
-    "katex",
     "formula",
+    "wxml",
     "tessera",
     "微信小程序",
     "公式渲染",
     "小程序组件"
   ],
   "license": "MIT",
-  "author": "Anoryn",
+  "author": {
+    "name": "Anoryn",
+    "url": "https://github.com/Anoryn"
+  },
   "homepage": "https://github.com/Anoryn/tessera-latex#readme",
   "repository": {
     "type": "git",
@@ -46,6 +50,9 @@
     "bench": "node scripts/benchmark.mjs",
     "corpus": "node scripts/extract-corpus.mjs",
     "prepack": "node scripts/build.mjs"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
   },
   "devDependencies": {
     "typescript": "^5.4.5"
